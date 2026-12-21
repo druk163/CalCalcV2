@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: calcalc-config
+data:
+  DATABASE_URL: "sqlite:////data/nutrition.db"
+  APP_ENV: "production"

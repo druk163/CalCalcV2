@@ -26,6 +26,9 @@ jobs:
           pip install -r requirements.txt
           pip install bandit pip-audit detect-secrets
 
+      - name: Run tests
+        run: pytest -v
+
       - name: Run Bandit (SAST)
         run: bandit -r server client -ll
 
@@ -34,5 +37,5 @@ jobs:
 
       - name: Run detect-secrets
         run: |
-          detect-secrets scan --all-files > /tmp/secrets-baseline.json
-          python -c "import json; d=json.load(open('/tmp/secrets-baseline.json')); assert not d['results'], d['results']"
+          git ls-files -z | xargs -0 detect-secrets scan > /tmp/secrets-baseline.json
+          python -c "import json; d=json.load(open('/tmp/secrets-baseline.json')); assert not d['results'], d['results']; print('No secrets detected')"

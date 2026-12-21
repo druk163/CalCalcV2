@@ -18,3 +18,7 @@ app.include_router(meals.router)
 @app.get("/")
 def root():
     return {"message": "Nutrition Tracker API работает!"}
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
