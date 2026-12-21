@@ -1,3 +1,4 @@
+
 import requests
 
 BASE_URL = "http://127.0.0.1:8000"
@@ -19,6 +20,7 @@ class ApiClient:
                 "height": height,
                 "gender": gender,
             },
+            timeout=10,
         )
         if response.status_code == 200:
             self.current_user = response.json()
@@ -31,13 +33,18 @@ class ApiClient:
                 "username": username,
                 "password": password,
             },
+            timeout=10,
         )
         if response.status_code == 200:
             self.current_user = response.json()
         return response
 
     def get_products(self, search=""):
-        return requests.get(f"{self.base_url}/products/", params={"search": search})
+        return requests.get(
+            f"{self.base_url}/products/",
+            params={"search": search},
+            timeout=10,
+        )
 
     def add_product(self, name, calories, proteins=0, fats=0, carbs=0):
         return requests.post(
@@ -49,10 +56,14 @@ class ApiClient:
                 "fats": fats,
                 "carbs": carbs,
             },
+            timeout=10,
         )
 
     def delete_product(self, product_id):
-        return requests.delete(f"{self.base_url}/products/{product_id}")
+        return requests.delete(
+            f"{self.base_url}/products/{product_id}",
+            timeout=10,
+        )
 
     def add_meal(self, date, meal_type, items):
         return requests.post(
@@ -63,11 +74,19 @@ class ApiClient:
                 "meal_type": meal_type,
                 "items": items,
             },
+            timeout=10,
         )
 
     def get_daily_summary(self, date):
         user_id = self.current_user["id"]
-        return requests.get(f"{self.base_url}/meals/daily/{user_id}/{date}")
+        return requests.get(
+            f"{self.base_url}/meals/daily/{user_id}/{date}",
+            timeout=10,
+        )
 
     def delete_meal(self, meal_id):
-        return requests.delete(f"{self.base_url}/meals/{meal_id}")
+        return requests.delete(
+            f"{self.base_url}/meals/{meal_id}",
+            timeout=10,
+        )
+
